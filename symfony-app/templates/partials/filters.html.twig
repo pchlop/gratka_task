@@ -1,0 +1,46 @@
+<form method="GET" action="{{ path('home') }}" id="filters">
+    <div class="filters">
+        <label>
+            <strong>Location:</strong>
+        </label>
+        <select name="location" id="" form="filters">
+            <option value="">all</option>
+            {% for location in filterOptions.locations %}
+                <option value="{{ location }}" {% if filters.location == location %}selected{% endif %}>{{ location }}</option>
+            {% endfor %}
+        </select>
+
+        <label>
+            <strong>Camera:</strong>
+        </label>
+        <select name="camera" id="" form="filters">
+            <option value="">all</option>
+            {% for camera in filterOptions.cameras %}
+                <option value="{{ camera }}" {% if filters.camera == camera %}selected{% endif %}>{{ camera }}</option>
+            {% endfor %}
+        </select>
+
+        <label>
+            <strong>Description:</strong>
+        </label>
+        <input type="text" id="description" name="description" value="{% if filters.description %}{{ filters.description }}{% endif %}">
+
+        <label>
+            <strong>Taken at:</strong>
+        </label>
+        <input type="date" id="taken_at" name="taken_at"  value="{% if filters.taken_at %}{{ filters.taken_at }}{% endif %}">
+
+
+        <label>
+            <strong>Username:</strong>
+        </label>
+        <select name="username" id="" form="filters">
+            <option value="">all</option>
+            {% for username in filterOptions.usernames %}
+                <option value="{{ username }}" {% if filters.username == username %}selected{% endif %}>{{ username }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filter</button>
+    </div>
+</form>

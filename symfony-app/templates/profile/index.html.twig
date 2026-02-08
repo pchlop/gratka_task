@@ -196,6 +196,19 @@
                 <div class="profile-bio-text">{{ user.bio }}</div>
             </div>
         {% endif %}
+
+        <div class="profile-bio">
+            <div class="profile-bio-label">API Token</div>
+            <div class="profile-bio-text">
+            <form method="POST" action="{{ path('save_api_token') }}" id="api_token">
+                <input type="text" id="api_token" name="api_token" value="{{ user.apiToken }}">
+                <button type="submit" class="back-button">Save</button>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="{{ path('import_photos_from_api') }}" class="back-button">Import Photos From API</a>
+        </div>
         
         <div class="profile-stats">
             <div class="stat-item">

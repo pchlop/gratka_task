@@ -38,6 +38,9 @@ class User
     #[ORM\OneToMany(mappedBy: 'user', targetEntity: Photo::class, cascade: ['persist', 'remove'])]
     private Collection $photos;
 
+    #[ORM\Column(type:'string', length:255, unique: true, nullable: true)]
+    private ?string $apiToken = null;
+
     public function __construct()
     {
         $this->photos = new ArrayCollection();
@@ -140,6 +143,17 @@ class User
             }
         }
 
+        return $this;
+    }
+
+    public function getApiToken(): ?string
+    {
+        return $this->apiToken;
+    }
+
+    public function setApiToken(?string $apiToken): self
+    {
+        $this->apiToken = $apiToken;
         return $this;
     }
 }

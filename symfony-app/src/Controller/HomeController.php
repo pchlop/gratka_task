@@ -21,12 +21,24 @@ class HomeController extends AbstractController
      * @Route("/", name="home")
      * @return JsonResponse
      */
+    #[Route(path:"/", name:"home", methods: ["GET", "POST"])]
     public function index(Request $request, EntityManagerInterface $em, ManagerRegistry $managerRegistry): Response
     {
         $photoRepository = new PhotoRepository($managerRegistry);
         $likeRepository = new LikeRepository($managerRegistry);
 
+        if ($request->query->all()) {
+        $filters = [
+            'location' => $request->query->get('location'),
+            'camera' => $request->query->get('camera'),
+            'username' => $request->query->get('username'),
+            'taken_at' => $request->query->get('taken_at'),
+            'description' => $request->query->get('description'),
+        ];
+        $photos = $photoRepository->findFilteredWithUsers($filters);
+    } else {
         $photos = $photoRepository->findAllWithUsers();
+    }
 
         $session = $request->getSession();
         $userId = $session->get('user_id');
@@ -44,10 +56,14 @@ class HomeController extends AbstractController
             }
         }
 
+        $filterOptions = $photoRepository->getFilterOptions();
+
         return $this->render('home/index.html.twig', [
             'photos' => $photos,
             'currentUser' => $currentUser,
             'userLikes' => $userLikes,
+            'filterOptions' => $filterOptions,
+            'filters' => $filters ?? [],
         ]);
     }
 }

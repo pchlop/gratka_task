@@ -6,4 +6,11 @@ services:
     App\:
         resource: '../src/'
         exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
             - '../src/Kernel.php'
+            - '../src/Repository/'
+    
+    App\Repository\:
+        resource: '../src/Repository/'
+        tags: ['doctrine.repository_service']
